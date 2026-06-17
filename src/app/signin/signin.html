@@ -1,0 +1,52 @@
+<p>Regístrate</p>
+<div>
+  @if (successMessage()) {
+    <div class="success-message">
+      {{ successMessage() }}
+    </div>
+  }
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+</div>
+<form class="example-form">
+  <mat-form-field class="example-full-width">
+    <mat-label>nombre</mat-label>
+    <input type="text" matInput [formControl]="nombreFormControl" placeholder="Ex. pat@example.com">
+    @if (nombreFormControl.hasError('nombre') && !nombreFormControl.hasError('required')) {
+      <mat-error>Please enter a valid nombre</mat-error>
+    }
+    @if (nombreFormControl.hasError('required')) {
+      <mat-error>nombre is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field class="example-full-width">
+    <mat-label>Email</mat-label>
+    <input type="email" matInput [formControl]="emailFormControl" placeholder="Ex. pat@example.com">
+    @if (emailFormControl.hasError('email') && !emailFormControl.hasError('required')) {
+      <mat-error>Please enter a valid email address</mat-error>
+    }
+    @if (emailFormControl.hasError('required')) {
+      <mat-error>Email is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field class="example-full-width">
+    <mat-label>password</mat-label>
+    <input type="password" matInput [formControl]="passFormControl" placeholder="Ex. pat@example.com">
+    @if (passFormControl.hasError('password') && !passFormControl.hasError('required')) {
+      <mat-error>Please enter a valid password</mat-error>
+    }
+    @if (passFormControl.hasError('required')) {
+      <mat-error>password is <strong>required</strong></mat-error>
+    }
+  </mat-form-field>
+  <section>
+  <div class="example-button-row">
+    <button mat-stroked-button (click)="registerUser()" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Registrando...' : 'Registrar' }}
+    </button>
+  </div>
+</section>
+</form>
